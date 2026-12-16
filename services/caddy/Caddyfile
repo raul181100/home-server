@@ -1,0 +1,3 @@
+http://kuma.home.arpa {
+    reverse_proxy uptime-kuma:3001
+}

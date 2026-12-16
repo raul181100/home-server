@@ -1,0 +1,21 @@
+- name: Red compartida del proxy
+  shell: docker network inspect proxy >/dev/null 2>&1 || docker network create proxy
+  register: net
+  changed_when: net.stdout != ""
+
+- name: Carpeta base de servicios
+  file:
+    path: /opt/homeserver
+    state: directory
+
+- name: Copiar archivos de cada servicio
+  copy:
+    src: "{{ playbook_dir }}/../services/{{ item }}/"
+    dest: "/opt/homeserver/{{ item }}/"
+  loop: "{{ services }}"
+
+- name: Levantar cada servicio
+  community.docker.docker_compose_v2:
+    project_src: "/opt/homeserver/{{ item }}"
+    state: present
+  loop: "{{ services }}"
