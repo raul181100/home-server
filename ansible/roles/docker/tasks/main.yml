@@ -1,0 +1,16 @@
+- name: Instalar Docker
+  shell: curl -fsSL https://get.docker.com | sh
+  args:
+    creates: /usr/bin/docker
+
+- name: Docker arrancado al inicio
+  service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Usuario en grupo docker
+  user:
+    name: "{{ ansible_user }}"
+    groups: docker
+    append: true

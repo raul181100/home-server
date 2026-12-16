@@ -1,0 +1,13 @@
+- name: Actualizar paquetes
+  apt:
+    update_cache: true
+    upgrade: dist
+
+- name: Paquetes base
+  apt:
+    name: [curl, git, htop, vim, ca-certificates, unattended-upgrades]
+    state: present
+
+- name: Zona horaria
+  community.general.timezone:
+    name: Europe/Amsterdam
