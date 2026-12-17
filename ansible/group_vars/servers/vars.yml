@@ -1,3 +1,7 @@
 services:
   - caddy
   - uptime-kuma
+
+# Dónde viven los datos persistentes de los contenedores
+data_dir: /srv/data      # configuración/bases de datos de cada servicio
+media_dir: /srv/media    # películas, música, fotos (Jellyfin, Navidrome…)
