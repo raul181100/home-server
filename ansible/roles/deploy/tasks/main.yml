@@ -14,6 +14,26 @@
     dest: "/opt/homeserver/{{ item }}/"
   loop: "{{ services }}"
 
+- name: Carpeta de datos de cada servicio
+  file:
+    path: "{{ data_dir }}/{{ item }}"
+    state: directory
+  loop: "{{ services }}"
+
+- name: Carpeta de media
+  file:
+    path: "{{ media_dir }}"
+    state: directory
+
+- name: Generar .env de cada servicio
+  template:
+    src: env.j2
+    dest: "/opt/homeserver/{{ item }}/.env"
+    mode: "0600"          # solo root puede leerlo (más adelante tendrá secretos)
+  loop: "{{ services }}"
+  diff: false             # no mostrar el contenido del .env (secretos) con --diff
+
+# Siempre la última: necesita que todo lo anterior exista
 - name: Levantar cada servicio
   community.docker.docker_compose_v2:
     project_src: "/opt/homeserver/{{ item }}"

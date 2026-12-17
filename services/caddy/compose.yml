@@ -8,13 +8,9 @@ services:
       - "443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
+      - ${DATA_DIR}/caddy/data:/data
+      - ${DATA_DIR}/caddy/config:/config
     networks: [proxy]
-
-volumes:
-  caddy_data:
-  caddy_config:
 
 networks:
   proxy:

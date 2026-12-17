@@ -4,11 +4,8 @@ services:
     container_name: uptime-kuma
     restart: unless-stopped
     volumes:
-      - kuma_data:/app/data
+      - ${DATA_DIR}/uptime-kuma:/app/data
     networks: [proxy]
-
-volumes:
-  kuma_data:
 
 networks:
   proxy:
